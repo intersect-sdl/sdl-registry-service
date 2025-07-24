@@ -1,0 +1,15 @@
+#app_name: Scientific Data Layer
+debug: false
+log_level: warning
+#port: 8080
+#database_url: postgresql://user:pass@localhost:5432/default
+
+hierachy:
+  organization: "example-organization"
+  facility: "example-facility"
+
+brokers:
+  - user_name: "intersect_username"
+    password: "intersect_password"
+    port: 1833
+    protocol: "mqtt3.1.1"
