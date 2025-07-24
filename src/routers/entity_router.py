@@ -45,7 +45,8 @@ def register_generic_entity(type_uri: str, label: str | None, description: str |
     return str(entity_uri), g
 
 @router.post("/entity")
-async def register_entity(payload: EntityRegistration) -> LDPResponse:
+async def register_entity(
+    request: Request, payload: EntityRegistration) -> LDPResponse:
     """
     Create a new entity
     """
@@ -57,5 +58,4 @@ async def register_entity(payload: EntityRegistration) -> LDPResponse:
             store=payload.store,
         ),
     )
-    request: Request
     return LDPResponse(graph=graph, request=request)
