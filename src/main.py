@@ -90,7 +90,7 @@ async def startup(app: FastAPI):
 
     # @todo: use config
     app.state.store = SPARQLStore(
-        query_endpoint="http://localhost:9999/blazegraph/namespace/repositories/sparql"
+        query_endpoint="http://blazegraph:9999/blazegraph/namespace/registry/sparql"
     )
 
 
@@ -103,7 +103,7 @@ async def shutdown(app: FastAPI):
         intersect_service.shutdown()
 
 
-class RepositoryService(FastAPI):
+class RegistryService(FastAPI):
     def __init__(self, *args: int, **kwargs: str):
         super().__init__(*args, **kwargs)
 
@@ -122,8 +122,8 @@ _config = IntersectServiceConfig(
     hierarchy=HierarchyConfig(
         organization=config.hierarchy.organization,
         facility=config.hierarchy.facility,
-        system="dms",
-        subsystem="data",
+        system="acl",
+        subsystem="dms",
         service="registry",
     ),
     brokers=controlPlaneConfigs,
@@ -133,7 +133,7 @@ _config = IntersectServiceConfig(
 capability = RegistryServiceCapabilityImplementation()
 intersect_service = IntersectService([capability], _config)
 
-app = RepositoryService(lifespan=lifespan, openapi_tags=API_TAGS)
+app = RegistryService(lifespan=lifespan, openapi_tags=API_TAGS)
 app.include_router(registry_service_router)
 app.include_router(entity_router)
 
