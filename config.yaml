@@ -1,15 +1,27 @@
-#app_name: Scientific Data Layer
+# Registry Service Configuration
+# This file provides default configuration for the Registry Service
+
 debug: false
-log_level: warning
-#port: 8080
-#database_url: postgresql://user:pass@localhost:5432/default
+log_level: info
 
-hierachy:
-  organization: "example-organization"
-  facility: "example-facility"
+# INTERSECT Hierarchy Configuration
+hierarchy:
+  organization: "ornl"
+  facility: "acl"
+  system: "dms"
+  subsystem: "registry-system"
+  service: "registry-service"
 
+# Message Broker Configuration
 brokers:
-  - user_name: "intersect_username"
+  - host: "localhost"
+    username: "intersect_username"
     password: "intersect_password"
     port: 1833
     protocol: "mqtt3.1.1"
+
+# Registry-specific Configuration
+registry:
+  enable_discovery: true
+  heartbeat_interval: 30
+  registry_ttl: 300
