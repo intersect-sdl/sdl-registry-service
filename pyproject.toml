@@ -1,20 +1,38 @@
 [project]
 name = "registry-service"
 version = "0.1.0"
-description = "Add your description here"
+description = "INTERSECT Registry Service - RDF entity registration and management"
 readme = "README.md"
+authors = [
+    { name = "Swen Boehm", email = "boehms@ornl.gov" }
+]
 requires-python = ">=3.13"
 dependencies = [
-    "dotenv>=0.9.9",
     "fastapi>=0.116.0",
     "intersect-sdk[amqp]>=0.8.3",
     "intersect-sdl",
     "loguru>=0.7.3",
     "pydantic>=2.11.7",
+    "python-dotenv>=1.0.0",
     "pyyaml>=6.0.2",
     "rdflib>=7.1.4",
     "uvicorn>=0.35.0",
 ]
 
+[project.scripts]
+registry-service = "src.main:main"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.4",
+    "pytest-asyncio>=0.24.0",
+    "httpx>=0.28.1",
+    "ruff>=0.8.6",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
 [tool.uv.sources]
-intersect-sdl = { path = "../../libs/intersect-sdl", editable = true }
+intersect-sdl = { workspace = true }

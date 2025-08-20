@@ -1,9 +1,10 @@
-from fastapi import Request, APIRouter
-from pydantic import BaseModel
-from intersect_sdl.ldp import LDPResponse
-from rdflib import Graph, URIRef, Literal
-from rdflib.namespace import RDF, RDFS, DCTERMS
 import uuid
+
+from fastapi import APIRouter, Request
+from intersect_sdl.ldp import LDPResponse
+from pydantic import BaseModel
+from rdflib import Graph, Literal, URIRef
+from rdflib.namespace import DCTERMS, RDF, RDFS
 
 router = APIRouter(tags=["entity"])
 
@@ -17,7 +18,9 @@ class EntityRegistration(BaseModel):
 
 
 # --- Core Registration Logic ---
-def register_generic_entity(type_uri: str, label: str | None, description: str | None, store: str):
+def register_generic_entity(
+    type_uri: str, label: str | None, description: str | None, store: str
+):
     """
     Registers a generic RDF entity with a unique URI and optional metadata.
 
@@ -44,9 +47,9 @@ def register_generic_entity(type_uri: str, label: str | None, description: str |
 
     return str(entity_uri), g
 
+
 @router.post("/entity")
-async def register_entity(
-    request: Request, payload: EntityRegistration) -> LDPResponse:
+async def register_entity(request: Request, payload: EntityRegistration) -> LDPResponse:
     """
     Create a new entity
     """

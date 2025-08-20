@@ -1,14 +1,12 @@
+import json
 from typing import Annotated, Any
 
-from fastapi import APIRouter, Header, Request, Response, HTTPException
-from loguru import logger
-from rdflib import Graph, URIRef
-
-from rdflib.namespace import DCAT
+from fastapi import APIRouter, Header, HTTPException, Request, Response
 from intersect_sdl.ldp import LDPResponse
 from intersect_sdl.models.ldp import DirectContainer
-
-import json
+from loguru import logger
+from rdflib import Graph, URIRef
+from rdflib.namespace import DCAT
 
 
 class JSONLDResponse(Response):

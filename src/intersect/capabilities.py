@@ -1,7 +1,7 @@
 from intersect_sdk import (
     IntersectBaseCapabilityImplementation,
-    intersect_status,
     intersect_message,
+    intersect_status,
 )
 
 

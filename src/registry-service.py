@@ -1,28 +1,22 @@
-from typing import List
-import uvicorn
-from contextlib import asynccontextmanager
-from fastapi import FastAPI
-from rdflib.plugins.stores.sparqlstore import SPARQLStore
-
 import os
 import signal
+from contextlib import asynccontextmanager
 
-
+import uvicorn
+from fastapi import FastAPI
 from intersect_sdk import (
-    HierarchyConfig,
     ControlPlaneConfig,
+    HierarchyConfig,
     IntersectService,
     IntersectServiceConfig,
 )
-
 from loguru import logger
+from rdflib.plugins.stores.sparqlstore import SPARQLStore
 
 from .config.loader import load_config
-
 from .intersect.capabilities import RegistryServiceCapabilityImplementation
-from .routers.service_router import registry_service_router
-
 from .routers.entity_router import router as entity_router
+from .routers.service_router import registry_service_router
 
 API_TAGS = [
     {
@@ -109,7 +103,7 @@ class RegistryService(FastAPI):
 
 
 config = load_config()
-controlPlaneConfigs: List[ControlPlaneConfig] = [
+controlPlaneConfigs: list[ControlPlaneConfig] = [
     ControlPlaneConfig(
         username="intersect_username",
         password="intersect_password",

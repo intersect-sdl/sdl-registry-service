@@ -1,12 +1,10 @@
-from fastapi import APIRouter, Header, Request
 from typing import Annotated
 
-from rdflib import Graph, URIRef
-from rdflib.namespace import SOSA
-from loguru import logger
-
+from fastapi import APIRouter, Header, Request
 from intersect_sdl.ldp import LDPResponse
 from intersect_sdl.models.ldp import DirectContainer
+from loguru import logger
+from rdflib import Graph, URIRef
 
 registry_sample_router = APIRouter(tags=["service"])
 
@@ -66,9 +64,7 @@ def get_sample(
     Get the Sample
     """
     repository_base = "http://acl.intersect.ornl.gov/"
-    subject: URIRef = URIRef(
-        value="dms/registry/{sample}".format(sample=sample), base=repository_base
-    )
+    subject: URIRef = URIRef(value=f"dms/registry/{sample}", base=repository_base)
     g: Graph = DirectContainer().to_graph(subject=subject)
     if request.app.state.store:
         res = request.app.state.store.predicate_objects(subject=subject)
